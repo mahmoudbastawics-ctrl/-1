@@ -1,0 +1,82 @@
+/* ====================================================================
+   Animations — scroll reveals, text reveal, ambient motion
+   ==================================================================== */
+
+/* Generic reveal-on-scroll (activated by app.js adding .is-visible) */
+.reveal-up{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
+}
+.reveal-up.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Stagger children within a common container by index via CSS var set in app.js */
+.reveal-up[style*="--d"]{ transition-delay:calc(var(--d, 0) * 1ms); }
+
+/* Hero name text reveal */
+.reveal-word{
+  transform:translateY(110%);
+  opacity:0;
+  animation:wordUp .9s var(--ease) forwards;
+  animation-delay:.25s;
+}
+.reveal-line:nth-child(2) .reveal-word{ animation-delay:.4s; }
+@keyframes wordUp{
+  to{ transform:translateY(0); opacity:1; }
+}
+
+/* Floating ambient shapes (used generically via .float utility if needed) */
+.float{ animation:floatY 6s ease-in-out infinite; }
+@keyframes floatY{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-14px); }
+}
+
+/* Card entrance stagger helper classes (assigned by JS) */
+.stagger-1{ transition-delay:.05s; }
+.stagger-2{ transition-delay:.12s; }
+.stagger-3{ transition-delay:.19s; }
+.stagger-4{ transition-delay:.26s; }
+.stagger-5{ transition-delay:.33s; }
+.stagger-6{ transition-delay:.4s; }
+.stagger-7{ transition-delay:.47s; }
+
+/* Magnetic buttons: transform applied inline via JS transform, transition for release */
+.magnetic{ transition:transform .35s var(--ease); }
+
+/* Blueprint grid subtle drift */
+.blueprint-grid{
+  animation:gridDrift 40s linear infinite;
+}
+@keyframes gridDrift{
+  0%{ background-position:0 0, 0 0; }
+  100%{ background-position:64px 64px, 64px 64px; }
+}
+
+/* Hero plan lines gentle pulse */
+.hero__plan-lines circle{
+  animation:planPulse 5s ease-in-out infinite;
+}
+.hero__plan-lines circle:nth-of-type(2){ animation-delay:1.2s; }
+@keyframes planPulse{
+  0%,100%{ opacity:.25; }
+  50%{ opacity:.55; }
+}
+
+/* Loader exit */
+.loader{ }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .reveal-up{ opacity:1 !important; transform:none !important; }
+  .reveal-word{ opacity:1 !important; transform:none !important; }
+}

@@ -1,0 +1,58 @@
+/* ====================================================================
+   Responsive — tablet & mobile
+   ==================================================================== */
+
+@media (max-width: 1024px){
+  .about__grid{ grid-template-columns:1fr; gap:50px; }
+  .about__frame{ max-width:340px; margin-inline:auto; }
+  .contact__grid{ grid-template-columns:1fr; gap:50px; }
+  .stats__grid{ grid-template-columns:repeat(2,1fr); }
+  .masonry{ column-count:2; }
+}
+
+@media (max-width: 860px){
+  .main-nav{
+    position:fixed; inset-inline:0; top:0; bottom:0;
+    background:var(--bg-elev);
+    display:flex; align-items:center; justify-content:center;
+    transform:translateX(100%);
+    transition:transform .45s var(--ease);
+    z-index:999;
+  }
+  [dir="rtl"] .main-nav{ transform:translateX(-100%); }
+  .main-nav.is-open{ transform:translateX(0); }
+  .main-nav ul{ flex-direction:column; gap:26px; text-align:center; }
+  .main-nav a{ font-size:1.2rem; }
+  .nav-toggle{ display:flex; }
+  .nav-toggle.is-open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .nav-toggle.is-open span:nth-child(2){ opacity:0; }
+  .nav-toggle.is-open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  .modal__panel--project{ grid-template-columns:1fr; }
+  .modal__project-media{ aspect-ratio:16/10; }
+}
+
+@media (max-width: 640px){
+  .section{ padding:80px 0; }
+  .container{ padding-inline:20px; }
+  .hero{ padding-top:110px; }
+  .hero__cta{ flex-direction:column; align-items:stretch; }
+  .hero__cta .btn{ width:100%; }
+  .stats__grid{ grid-template-columns:1fr 1fr; gap:16px; }
+  .stat-card{ padding:26px 14px; }
+  .skills-grid{ grid-template-columns:1fr; }
+  .timeline__item{ padding-inline-start:44px; }
+  .services-grid{ grid-template-columns:1fr; }
+  .projects-grid{ grid-template-columns:1fr; }
+  .masonry{ column-count:1; }
+  .certificates__controls{ flex-direction:column; align-items:stretch; }
+  .certificates__filters{ overflow-x:auto; flex-wrap:nowrap; padding-bottom:6px; }
+  .certificates-grid{ grid-template-columns:repeat(auto-fill, minmax(120px,1fr)); }
+  .awards-grid{ grid-template-columns:1fr 1fr; }
+  .contact__form{ padding:26px; }
+  .footer__inner{ flex-direction:column; gap:14px; text-align:center; }
+}
+
+@media (max-width: 400px){
+  .awards-grid{ grid-template-columns:1fr; }
+}
